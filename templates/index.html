@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Risiko Kredit</title>
+    <!-- BOOTSTRAP 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Persona 3 Reload blue theme custom CSS -->
+    <style>
+        :root {
+            --p3r-primary: #0059ff;
+            --p3r-primary-dark: #014380;
+            --p3r-accent: #16192b;
+            --p3r-secondary: #23CAF3;
+            --p3r-gradient: linear-gradient(135deg,#0090F9 0%,#014380 100%);
+            --p3r-bg: #e4f0fb;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: radial-gradient(circle at top, var(--p3r-bg), #b7daf5 90%);
+            min-height: 100vh;
+            color: #111C2A;
+            padding: 24px 0;
+        }
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 36px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .card.p3r {
+            background: white;
+            border-radius: 22px;
+            padding: 32px 36px;
+            box-shadow: 0 12px 40px rgba(0,144,249,0.14), 0 2px 12px rgba(22,25,43,0.08);
+            border: 2.5px solid var(--p3r-primary);
+            flex: 1 1 520px;
+            min-width: 340px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card.p3r::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--p3r-gradient);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--p3r-primary-dark);
+            text-shadow: 1px 2px 0 var(--p3r-bg), 0 0 10px #e4f0fb66;
+            letter-spacing: 0.04em;
+            z-index: 1;
+            position: relative;
+        }
+        .subtitle {
+            margin: 0 0 24px;
+            color: #3f5c7f;
+            font-size: 1.07rem;
+            font-style: italic;
+            z-index: 1;
+            position: relative;
+        }
+        .helper {
+            margin: -10px 0 18px;
+            font-size: 13.8px;
+            color: var(--p3r-primary-dark);
+            background: #f0f9ff;
+            padding: 5px 12px 5px 20px;
+            border-left: 4px solid var(--p3r-secondary);
+            border-radius: 6px;
+            font-weight: 400;
+        }
+        label {
+            font-weight: 500;
+            margin: 10px 0 6px 0;
+            color: var(--p3r-accent);
+        }
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1.8px solid #aad3fc;
+            background: #f7fbff;
+            transition: border-color 0.18s, box-shadow 0.18s;
+            font-size: 15.5px;
+            color: #112a42;
+            z-index: 1;
+            box-shadow: none;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--p3r-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px #0090f92a;
+            background: #fbfdff;
+        }
+        .section-title {
+            margin: 24px 0 8px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--p3r-primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.1rem 1.4rem;
+        }
+        .btn-p3r {
+            width: 100%;
+            margin-top: 30px;
+            border: none;
+            border-radius: 12px;
+            background: var(--p3r-gradient);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 15px;
+            box-shadow: 0 6px 20px #0090f933;
+            transition: transform 0.14s, box-shadow 0.13s, background 0.18s;
+        }
+        .btn-p3r:hover, .btn-p3r:focus {
+            background: linear-gradient(135deg, #31a5fa, #0185cb 95%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 42px #0090f95b;
+        }
+        .btn-p3r:active {
+            background: var(--p3r-gradient);
+            box-shadow: none;
+            transform: scale(1);
+        }
+        .result, .alert {
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-top: 24px;
+            border: 2px solid;
+            font-weight: 600;
+        }
+        .result {
+            background: #d2f2ff;
+            border-color: var(--p3r-primary);
+            color: #014380;
+            font-size: 1.11em;
+            box-shadow: 0 2px 24px #31a5fa15 inset;
+        }
+        .result.danger {
+            background: #FFEBEC;
+            border-color: #e21a3c;
+            color: #960018;
+        }
+        .alert {
+            background: #fff7ed;
+            border-color: #FFA100;
+            color: #b14304;
+        }
+        .autofill-panel {
+            margin-top: 22px;
+            padding: 19px 18px;
+            border-radius: 13px;
+            background: linear-gradient(120deg,#e4f0fb 80%,#c7ebff 100%);
+            border: 1.6px solid #aad3fc;
+            box-shadow: 0 1px 12px #0090f92c;
+        }
+        .autofill-panel h2 {
+            margin: 0 0 10px;
+            font-size: 15.5px;
+            color: var(--p3r-primary-dark);
+            font-weight: 600;
+        }
+        .autofill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .autofill-list button {
+            flex: 1 1 160px;
+            min-width: 140px;
+            background: #f0f8ff;
+            color: var(--p3r-primary-dark);
+            border: 2px solid #87bbeb;
+            font-size: 14.3px;
+            padding: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+            transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 14px #31a5fa0d;
+        }
+        .autofill-list button:hover {
+            background: #0090f921;
+            color: #014380;
+            border-color: #0090F9;
+        }
+        @media (max-width:640px) {
+            body { padding: 14px; }
+            .wrapper { gap: 18px; }
+            .card.p3r { padding: 14px 7.5px; }
+        }
+    </style>
+</head>
+<body>
+    {% set data = form_data or {} %}
+    <div class="wrapper">
+        <div class="card p3r shadow">
+            <h1>Prediksi Risiko Kredit</h1>
+            <p class="subtitle">
+                Isi seluruh data numerik sesuai profil nasabah. Kolom dengan pilihan sudah disetarakan dengan angka agar model dapat membaca input Anda tanpa error.
+            </p>
+            <p class="helper">Gunakan hanya angka atau titik (.) untuk desimal. Jika ada koma pada data asli, ubah menjadi titik.</p>
+
+            {% if error_message %}
+            <div class="alert alert-warning border-3">
+                {{ error_message }}
+            </div>
+            {% endif %}
+
+            <form action="/predict" method="POST" id="credit-form" autocomplete="off" novalidate>
+                <div class="section-title">Identitas & Status</div>
+                <div class="grid-two mb-0">
+                    <div>
+                        <label for="customer_id">ID Nasabah</label>
+                        <input type="text" class="form-control" inputmode="numeric" id="customer_id" name="customer_id" placeholder="Contoh: 2501" autocomplete="off"
+                               value="{{ data.get('customer_id','') }}" required>
+                    </div>
+                    <div>
+                        <label for="age">Usia (tahun)</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="age" name="age" placeholder="Contoh: 35" autocomplete="off"
+                               value="{{ data.get('age','') }}" required>
+                    </div>
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="" disabled {{ '' == data.get('gender','') and 'selected' or '' }}>Pilih Gender</option>
+                            <option value="0" {{ '0' == data.get('gender','') and 'selected' or '' }}>Perempuan</option>
+                            <option value="1" {{ '1' == data.get('gender','') and 'selected' or '' }}>Laki-laki</option>
+                            <option value="2" {{ '2' == data.get('gender','') and 'selected' or '' }}>Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="employment_status">Status Pekerjaan</label>
+                        <select class="form-select" id="employment_status" name="employment_status" required>
+                            <option value="" disabled {{ '' == data.get('employment_status','') and 'selected' or '' }}>Pilih Status</option>
+                            <option value="0" {{ '0' == data.get('employment_status','') and 'selected' or '' }}>Karyawan Tetap</option>
+                            <option value="1" {{ '1' == data.get('employment_status','') and 'selected' or '' }}>Wirausaha</option>
+                            <option value="2" {{ '2' == data.get('employment_status','') and 'selected' or '' }}>Tidak Bekerja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title">Informasi Saldo & Pemasukan</div>
+                <div class="grid-two">
+                    <div>
+                        <label for="annual_income">Pendapatan Tahunan</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="annual_income" name="annual_income" placeholder="Contoh: 90000000" autocomplete="off"
+                               value="{{ data.get('annual_income','') }}" required>
+                    </div>
+                    <div>
+                        <label for="account_age_months">Usia Rekening (bulan)</label>
+                        <input type="text" class="form-control" inputmode="numeric" id="account_age_months" name="account_age_months" placeholder="Contoh: 120"
+                               value="{{ data.get('account_age_months','') }}" required>
+                    </div>
+                    <div>
+                        <label for="avg_monthly_balance">Rata-rata Saldo Bulanan</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="avg_monthly_balance" name="avg_monthly_balance" placeholder="Contoh: 1500"
+                               value="{{ data.get('avg_monthly_balance','') }}" required>
+                    </div>
+                    <div>
+                        <label for="num_deposits_per_month">Jumlah Setoran per Bulan</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="num_deposits_per_month" name="num_deposits_per_month" placeholder="Contoh: 6"
+                               value="{{ data.get('num_deposits_per_month','') }}" required>
+                    </div>
+                    <div>
+                        <label for="avg_deposit_amount">Rata-rata Nilai Setoran</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="avg_deposit_amount" name="avg_deposit_amount" placeholder="Contoh: 900"
+                               value="{{ data.get('avg_deposit_amount','') }}" required>
+                    </div>
+                </div>
+
+                <div class="section-title">Perilaku Transaksi</div>
+                <div class="grid-two">
+                    <div>
+                        <label for="debit_card_usage_frequency">Frekuensi Penggunaan Kartu Debit</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="debit_card_usage_frequency" name="debit_card_usage_frequency" placeholder="Contoh: 25"
+                               value="{{ data.get('debit_card_usage_frequency','') }}" required>
+                    </div>
+                    <div>
+                        <label for="debit_card_spending">Pengeluaran Kartu Debit</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="debit_card_spending" name="debit_card_spending" placeholder="Contoh: 520"
+                               value="{{ data.get('debit_card_spending','') }}" required>
+                    </div>
+                    <div>
+                        <label for="mobile_banking_logins">Login Mobile Banking per Tahun</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="mobile_banking_logins" name="mobile_banking_logins" placeholder="Contoh: 40"
+                               value="{{ data.get('mobile_banking_logins','') }}" required>
+                    </div>
+                    <div>
+                        <label for="online_transfer_frequency">Frekuensi Transfer Online</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="online_transfer_frequency" name="online_transfer_frequency" placeholder="Contoh: 10"
+                               value="{{ data.get('online_transfer_frequency','') }}" required>
+                    </div>
+                    <div>
+                        <label for="atm_withdrawal_frequency">Frekuensi Tarik Tunai ATM</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="atm_withdrawal_frequency" name="atm_withdrawal_frequency" placeholder="Contoh: 5"
+                               value="{{ data.get('atm_withdrawal_frequency','') }}" required>
+                    </div>
+                </div>
+
+                <div class="section-title">Profil Kredit</div>
+                <div class="grid-two">
+                    <div>
+                        <label for="credit_score">Skor Kredit</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="credit_score" name="credit_score" placeholder="0 - 850"
+                               value="{{ data.get('credit_score','') }}" required>
+                    </div>
+                    <div>
+                        <label for="num_open_loans">Jumlah Pinjaman Aktif</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="num_open_loans" name="num_open_loans" placeholder="Contoh: 2"
+                               value="{{ data.get('num_open_loans','') }}" required>
+                    </div>
+                    <div>
+                        <label for="total_outstanding_debt">Total Hutang Berjalan</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="total_outstanding_debt" name="total_outstanding_debt" placeholder="Contoh: 12000"
+                               value="{{ data.get('total_outstanding_debt','') }}" required>
+                    </div>
+                    <div>
+                        <label for="late_payment_count">Jumlah Telat Bayar</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="late_payment_count" name="late_payment_count" placeholder="Contoh: 3"
+                               value="{{ data.get('late_payment_count','') }}" required>
+                    </div>
+                    <div>
+                        <label for="loan_default_history">Riwayat Gagal Bayar</label>
+                        <select class="form-select" id="loan_default_history" name="loan_default_history" required>
+                            <option value="" disabled {{ '' == data.get('loan_default_history','') and 'selected' or '' }}>Pilih</option>
+                            <option value="0" {{ '0' == data.get('loan_default_history','') and 'selected' or '' }}>Tidak Pernah</option>
+                            <option value="1" {{ '1' == data.get('loan_default_history','') and 'selected' or '' }}>Pernah</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fraud_flag">Fraud Flag</label>
+                        <select class="form-select" id="fraud_flag" name="fraud_flag" required>
+                            <option value="" disabled {{ '' == data.get('fraud_flag','') and 'selected' or '' }}>Pilih</option>
+                            <option value="0" {{ '0' == data.get('fraud_flag','') and 'selected' or '' }}>Tidak Ada</option>
+                            <option value="1" {{ '1' == data.get('fraud_flag','') and 'selected' or '' }}>Ada</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="loan_application_amount">Jumlah Pengajuan Pinjaman</label>
+                        <input type="text" class="form-control" inputmode="decimal" id="loan_application_amount" name="loan_application_amount" placeholder="Contoh: 8000"
+                               value="{{ data.get('loan_application_amount','') }}" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-p3r shadow-lg">Prediksi Sekarang</button>
+            </form>
+
+            <div class="autofill-panel">
+                <h2>Auto Fill Contoh Data</h2>
+                <div class="autofill-list">
+                    <button type="button" data-sample="rendah">Risiko Rendah</button>
+                    <button type="button" data-sample="sedang">Risiko Sedang</button>
+                    <button type="button" data-sample="tinggi">Risiko Tinggi</button>
+                </div>
+            </div>
+
+            {% if prediction_text %}
+            <div class="result {% if 'TINGGI' in prediction_text %}danger{% endif %}">
+                <strong>{{ prediction_text }}</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <!-- Bootstrap JS for interactivity (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const samples = {
+            rendah: {
+                customer_id: 1205,
+                age: 45,
+                gender: 1,
+                employment_status: 0,
+                annual_income: 130000000,
+                account_age_months: 144,
+                avg_monthly_balance: 2200,
+                num_deposits_per_month: 8,
+                avg_deposit_amount: 1100,
+                debit_card_usage_frequency: 30,
+                debit_card_spending: 650,
+                mobile_banking_logins: 48,
+                online_transfer_frequency: 14,
+                atm_withdrawal_frequency: 3,
+                credit_score: 790,
+                num_open_loans: 2,
+                total_outstanding_debt: 9000,
+                late_payment_count: 1,
+                loan_default_history: 0,
+                fraud_flag: 0,
+                loan_application_amount: 30000
+            },
+            sedang: {
+                customer_id: 2311,
+                age: 36,
+                gender: 0,
+                employment_status: 1,
+                annual_income: 85000000,
+                account_age_months: 96,
+                avg_monthly_balance: 1400,
+                num_deposits_per_month: 6,
+                avg_deposit_amount: 900,
+                debit_card_usage_frequency: 22,
+                debit_card_spending: 520,
+                mobile_banking_logins: 35,
+                online_transfer_frequency: 10,
+                atm_withdrawal_frequency: 5,
+                credit_score: 660,
+                num_open_loans: 3,
+                total_outstanding_debt: 15000,
+                late_payment_count: 4,
+                loan_default_history: 0,
+                fraud_flag: 0,
+                loan_application_amount: 45000
+            },
+            tinggi: {
+                customer_id: 3102,
+                age: 28,
+                gender: 2,
+                employment_status: 2,
+                annual_income: 45000000,
+                account_age_months: 48,
+                avg_monthly_balance: 600,
+                num_deposits_per_month: 3,
+                avg_deposit_amount: 400,
+                debit_card_usage_frequency: 15,
+                debit_card_spending: 350,
+                mobile_banking_logins: 20,
+                online_transfer_frequency: 6,
+                atm_withdrawal_frequency: 8,
+                credit_score: 540,
+                num_open_loans: 5,
+                total_outstanding_debt: 25000,
+                late_payment_count: 8,
+                loan_default_history: 1,
+                fraud_flag: 1,
+                loan_application_amount: 60000
+            }
+        };
+
+        const form = document.getElementById("credit-form");
+
+        if (form) {
+            form.querySelectorAll("input, select").forEach((el) => {
+                el.autocomplete = "off";
+                el.removeAttribute("readonly");
+                el.disabled = false;
+            });
+        }
+
+        document.querySelectorAll("[data-sample]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const data = samples[btn.dataset.sample];
+                Object.entries(data).forEach(([field, value]) => {
+                    if (form.elements[field]) {
+                        form.elements[field].value = value;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
